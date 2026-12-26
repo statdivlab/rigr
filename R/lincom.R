@@ -41,6 +41,9 @@
 #' \item{nms}{The name of the linear combination, for printing.}
 #' \item{null.hypoth}{The null hypothesis for the linear combination.}}
 #' 
+#' @seealso \code{\link[rigr]{regress}}. For models fit with survey weights via
+#' \code{survey::svyglm()}, use \code{survey::svycontrast()}.
+#' 
 #' @examples
 #' # Loading required libraries
 #' library(sandwich)

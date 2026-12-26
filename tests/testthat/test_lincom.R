@@ -403,3 +403,18 @@ test_that("lincom() works with a simple joint test with 2 hypotheses", {
                tolerance = 1e-4)
 })
 
+test_that("lincom() documentation references survey::svycontrast for survey-weighted models", {
+  rd_path <- testthat::test_path("..", "..", "man", "lincom.Rd")
+  rd <- if (file.exists(rd_path)) {
+    tools::parse_Rd(rd_path)
+  } else {
+    tools::Rd_db("rigr")[["lincom.Rd"]]
+  }
+  tags <- vapply(rd, function(x) attr(x, "Rd_tag"), character(1))
+  seealso_sec <- rd[[which(tags == "\\seealso")]]
+  seealso_doc <- paste(unlist(seealso_sec), collapse = "")
+
+  expect_match(seealso_doc, "survey::svyglm")
+  expect_match(seealso_doc, "survey::svycontrast")
+})
+

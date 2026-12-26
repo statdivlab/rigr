@@ -90,3 +90,7 @@ lincom(testReg, testC, null.hypoth = c(0, 125))
 lincom(testReg, testC, null.hypoth = c(0, 125), joint.test = TRUE)
 
 }
+\seealso{
+\code{\link[rigr]{regress}}. For models fit with survey weights via
+\code{survey::svyglm()}, use \code{survey::svycontrast()}.
+}

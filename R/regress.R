@@ -46,7 +46,18 @@
 #' \code{FALSE} because Cox proportional hazards regression models do not explicitly estimate 
 #' an intercept.
 #' @param weights vector indicating
-#' optional weights for weighted regression.
+#' optional weights for weighted regression. For analyses with survey weights
+#' (for example, from \code{survey::svydesign()}), we recommend using
+#' \code{survey::svyglm()} for regression and \code{survey::svycontrast()} for
+#' linear combinations of coefficients instead of \code{regress()} and
+#' \code{\link[rigr]{lincom}}. \code{survey::svyglm()} returns model-robust
+#' (Horvitz-Thompson sandwich) standard errors by default, including for relative
+#' risk regression via quasi-Poisson models. Standard errors from
+#' \code{regress()} with weights from \code{survey::svydesign(id = ~1, ...)}
+#' differ slightly from \code{survey::svyglm()} because \code{regress()} scales
+#' covariances by \code{n / (n - p)}, where \code{p} is the number of parameters
+#' in the model. \code{survey::svyglm()} omits this scaling because it does not
+#' generalize well to cluster sampling.
 #' @param subset vector indicating a subset
 #' to be used for all inference.
 #' @param robustSE a logical indicator
@@ -95,8 +106,9 @@
 #' returned. Parameter estimates, confidence intervals, and p values are
 #' contained in a matrix $augCoefficients. 
 #' 
-#' @seealso Functions for fitting linear models (\code{\link[stats]{lm}}), and
-#' generalized linear models (\code{\link[stats]{glm}}). Also see the function to specify
+#' @seealso Functions for fitting linear models (\code{\link[stats]{lm}}),
+#' generalized linear models (\code{\link[stats]{glm}}), and survey-weighted
+#' generalized linear models (\code{survey::svyglm()}). Also see the function to specify
 #' multiple-partial F-tests, \code{\link[rigr]{U}}.
 #' 
 #' @examples
