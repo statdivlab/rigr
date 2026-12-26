@@ -1295,3 +1295,25 @@ test_that("regress executes without an error for single predictor with all zeros
   expect_no_error(suppressWarnings(regress("rate", formula = y ~ x, data = df)))
   # for rate, wraning about stats::pf producing NA values but not an error
 })
+
+test_that("regress() weights documentation provides survey weights guidance", {
+  rd_path <- testthat::test_path("..", "..", "man", "regress.Rd")
+  rd <- if (file.exists(rd_path)) {
+    tools::parse_Rd(rd_path)
+  } else {
+    tools::Rd_db("rigr")[["regress.Rd"]]
+  }
+  tags <- vapply(rd, function(x) attr(x, "Rd_tag"), character(1))
+  args_sec <- rd[[which(tags == "\\arguments")]]
+  items <- Filter(function(x) identical(attr(x, "Rd_tag"), "\\item"), args_sec)
+  weights_item <- Find(
+    function(x) identical(paste(unlist(x[[1]]), collapse = ""), "weights"),
+    items
+  )
+  weights_doc <- paste(unlist(weights_item[[2]]), collapse = "")
+
+  expect_match(weights_doc, "survey::svydesign")
+  expect_match(weights_doc, "survey::svyglm")
+  expect_match(weights_doc, "survey::svycontrast")
+  expect_match(weights_doc, "n / \\(n - p\\)")
+})
